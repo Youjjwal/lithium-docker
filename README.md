@@ -1,123 +1,151 @@
-# Lithium: A Django-Powered Boilerplate
-Lithium is a batteries-included Django starter project with everything you need to start coding, including user authentication, static files, default styling, debugging, DRY forms, custom error pages, and more.
+# 🚀 Lithium Dockerized – Django Starter Project
 
-> This project was formerly known as _DjangoX_ but was renamed to _Lithium_ in November 2024.
+A **production-ready Django starter project** fully containerized with **Docker & Docker Compose**.  
+Built on top of the Lithium boilerplate by Will Vincent, this project is ideal for learning **Docker + Django + PostgreSQL** and for bootstrapping real-world web apps.
 
-https://github.com/user-attachments/assets/8698e9dd-1794-4f96-9c3f-85add17e330b
+---
 
-## 👋 Free Newsletter
-[Sign up for updates](https://buttondown.com/lithiumsaas) to the free and upcoming premium SaaS version!
+## ✨ Features
 
-## 🚀 Features
-- Django 5.1 & Python 3.13
-- Installation via [uv](https://github.com/astral-sh/uv), [Pip](https://pypi.org/project/pip/) or [Docker](https://www.docker.com/)
-- User authentication--log in, sign up, password reset--via [django-allauth](https://github.com/pennersr/django-allauth)
-- Static files configured with [Whitenoise](http://whitenoise.evans.io/en/stable/index.html)
-- Styling with [Bootstrap v5](https://getbootstrap.com/)
-- Debugging with [django-debug-toolbar](https://github.com/jazzband/django-debug-toolbar)
-- DRY forms with [django-crispy-forms](https://github.com/django-crispy-forms/django-crispy-forms)
-- Custom 404, 500, and 403 error pages
+- 🐍 **Django 5.x**
+- 🐳 **Docker & Docker Compose**
+- 🐘 **PostgreSQL database**
+- 🔐 Authentication with **django-allauth**
+- 🎨 UI with **Bootstrap 5**
+- 📦 Static files via **Whitenoise**
+- 🧪 Debug toolbar enabled
+- ⚡ Fast dependency management with **uv**
+- 🔒 Secure & scalable project structure
 
-## Table of Contents
-* **[Installation](#installation)**
-  * [uv](#uv)
-  * [Pip](#pip)
-  * [Docker](#docker)
-* [Next Steps](#next-steps)
-* [Contributing](#contributing)
-* [Support](#support)
-* [License](#license)
+---
 
-## 📖 Installation
-Lithium can be installed via Pip or Docker. To start, clone the repo to your local computer and change into the proper directory.
+## 🏗️ Tech Stack
 
-```
-$ git clone https://github.com/wsvincent/lithium.git
-$ cd lithium
-```
+- **Backend:** Django, Python  
+- **Database:** PostgreSQL  
+- **Containerization:** Docker, Docker Compose  
+- **Auth:** django-allauth  
+- **Styling:** Bootstrap 5  
 
-### uv
-You can use [uv](https://docs.astral.sh/uv/) to create a dedicated virtual environment.
+---
 
-```
-$ uv sync
-```
+## 📂 Project Structure
 
-Then run `migrate` to configure the initial database. The command `createsuperuser` will create a new superuser account for accessing the admin. Execute the `runserver` command to start up the local server.
+```text
+lithium/
+├── accounts/          # Custom user model
+├── pages/             # Static pages
+├── templates/         # HTML templates
+├── static/            # Static assets
+├── django_project/    # Project settings
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+└── manage.py
+````
 
-```
-$ uv run manage.py migrate
-$ uv run manage.py createsuperuser
-$ uv run manage.py runserver
-# Load the site at http://127.0.0.1:8000 or http://127.0.0.1:8000/admin for the admin
-```
+---
 
-### Pip
-To use Pip, create a new virtual environment and then install all packages hosted in `requirements.txt`. Run `migrate` to configure the initial database. and `createsuperuser` to create a new superuser account for accessing the admin. Execute the `runserver` command to start up the local server.
+## ⚙️ Setup Instructions (Docker)
 
-```
-(.venv) $ pip install -r requirements.txt
-(.venv) $ python manage.py migrate
-(.venv) $ python manage.py createsuperuser
-(.venv) $ python manage.py runserver
-# Load the site at http://127.0.0.1:8000 or http://127.0.0.1:8000/admin for the admin
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/youjjwal/lithium-docker.git
+cd lithium-docker
 ```
 
-### Docker
+---
 
-To use Docker with PostgreSQL as the database update the `DATABASES` section of `django_project/settings.py` to reflect the following:
+### 2️⃣ Build & start containers
 
-```python
-# django_project/settings.py
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": "postgres",
-        "USER": "postgres",
-        "PASSWORD": "postgres",
-        "HOST": "db",  # set in docker-compose.yml
-        "PORT": 5432,  # default postgres port
-    }
-}
+```bash
+DOCKER_BUILDKIT=1 docker-compose up -d --build
 ```
 
-The `INTERNAL_IPS` configuration in `django_project/settings.py` must be also be updated:
+---
 
-```python
-# config/settings.py
-# django-debug-toolbar
-import socket
-hostname, _, ips = socket.gethostbyname_ex(socket.gethostname())
-INTERNAL_IPS = [ip[:-1] + "1" for ip in ips]
+### 3️⃣ Run migrations
+
+```bash
+docker-compose exec web python manage.py migrate
 ```
 
-And then proceed to build the Docker image, run the container, and execute the standard commands within Docker.
+---
 
+### 4️⃣ Create superuser
+
+```bash
+docker-compose exec web python manage.py createsuperuser
 ```
-$ docker compose up -d --build
-$ docker compose exec web python manage.py migrate
-$ docker compose exec web python manage.py createsuperuser
-# Load the site at http://127.0.0.1:8000 or http://127.0.0.1:8000/admin for the admin
+
+---
+
+### 5️⃣ Open in browser
+
+* 🌐 App: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+* 🔐 Admin: [http://127.0.0.1:8000/admin](http://127.0.0.1:8000/admin)
+
+---
+
+## 🧪 Useful Commands
+
+```bash
+# View logs
+docker-compose logs web
+
+# Stop containers
+docker-compose down
+
+# Restart containers
+docker-compose restart
 ```
 
-## Next Steps
+---
 
-- Add environment variables. There are multiple packages but I personally prefer [environs](https://pypi.org/project/environs/).
-- Add [gunicorn](https://pypi.org/project/gunicorn/) as the production web server.
-- Update the [EMAIL_BACKEND](https://docs.djangoproject.com/en/4.0/topics/email/#module-django.core.mail) and connect with a mail provider.
-- Make the [admin more secure](https://opensource.com/article/18/1/10-tips-making-django-admin-more-secure).
-- `django-allauth` supports [social authentication](https://django-allauth.readthedocs.io/en/latest/socialaccount/index.html) if you need that.
+## 🧠 Learning Goals
 
-I cover all of these steps in tutorials and premium courses over at [LearnDjango.com](https://learndjango.com).
+This project helped me practice:
 
-## 🤝 Contributing
+* Dockerizing a Django application
+* Multi-container setup (Web + DB)
+* Debugging Docker build issues
+* Git & GitHub workflow
+* Writing production-ready README documentation
 
-Contributions, issues and feature requests are welcome! See [CONTRIBUTING.md](https://github.com/wsvincent/lithium/blob/master/CONTRIBUTING.md).
+---
 
-## ⭐️ Support
+## 🚀 Future Improvements
 
-Give a ⭐️  if this project helped you!
+* Add `.env` based configuration
+* Production setup with **Gunicorn + Nginx**
+* GitHub Actions CI/CD
+* Docker Compose for production
+* Environment-specific settings
 
-## License
+---
 
-[The MIT License](LICENSE)
+## 🙌 Credits
+
+* Original Project: [wsvincent/lithium](https://github.com/wsvincent/lithium)
+* Maintained & Dockerized by **[@youjjwal](https://github.com/youjjwal)**
+
+---
+
+## ⭐ Support
+
+If you find this project useful, give it a ⭐ on GitHub
+and feel free to fork or contribute!
+
+````
+
+---
+
+## ✅ Next step (important)
+
+Run:
+```bash
+git add README.md
+git commit -m "Add professional README with Docker setup"
+git push
+````
